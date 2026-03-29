@@ -1,0 +1,100 @@
+/* Smart Highlight — Content Script Styles */
+
+#smart-highlight-tooltip {
+  position: absolute;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(15, 15, 20, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(129, 140, 248, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e0e7ff;
+  white-space: nowrap;
+  animation: sh-pop-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: all;
+  letter-spacing: 0.01em;
+}
+
+#smart-highlight-tooltip:hover {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.92), rgba(139, 92, 246, 0.92));
+  border-color: rgba(139, 92, 246, 0.7);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 12px 36px rgba(99, 102, 241, 0.4),
+    0 0 0 1px rgba(139, 92, 246, 0.3);
+  transition: all 0.15s ease;
+}
+
+#smart-highlight-tooltip:active {
+  transform: translateY(0) scale(0.98);
+}
+
+#smart-highlight-tooltip .sh-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+#smart-highlight-tooltip .sh-label {
+  line-height: 1;
+}
+
+/* Saved confirmation state */
+#smart-highlight-saved {
+  position: absolute;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(16, 185, 129, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(16, 185, 129, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: sh-pop-in 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  letter-spacing: 0.01em;
+}
+
+@keyframes sh-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sh-fade-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-4px) scale(0.94); }
+}
+
+.sh-fade-out {
+  animation: sh-fade-out 0.25s ease forwards !important;
+}

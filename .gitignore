@@ -1,0 +1,7 @@
+# Ignore API key config file
+config.js
+
+# Git and system files
+.qodo/
+.DS_Store
+Thumbs.db
